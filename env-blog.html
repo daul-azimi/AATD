@@ -1,0 +1,739 @@
+<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Environmental Campaign Blog - AATD</title>
+    <meta name="description" content="Blog kampanye lingkungan: promosi, edukasi, dan pengelolaan lingkungan berbasis komunitas." />
+
+    <!-- PWA -->
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <meta name="theme-color" content="#0f766e" />
+
+    <!-- Open Graph / Twitter -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Environmental Campaign Blog - AATD" />
+    <meta property="og:description" content="Edukasi dan aksi nyata isu lingkungan: sampah plastik, kualitas udara, hutan, dan iklim." />
+    <meta property="og:image" content="./icons/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href="./icons/leaf-logo.svg" />
+
+    <style>
+        :root { --bg:#0b1215; --card:#0f172a; --text:#e2e8f0; --muted:#94a3b8; --brand:#0ea5a6; }
+        * { box-sizing: border-box; }
+		body { margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; background:#071014; color:var(--text); background-image: radial-gradient(1px 1px at 20% 30%, rgba(255,255,255,.06) 0, transparent 60%), radial-gradient(1px 1px at 80% 70%, rgba(255,255,255,.06) 0, transparent 60%); background-attachment: fixed; }
+        a { color: var(--brand); text-decoration: none; }
+        header { position:sticky; top:0; z-index:10; backdrop-filter:saturate(140%) blur(6px); background:rgba(7,16,20,.75); border-bottom:1px solid #1f2937; }
+        .wrap { max-width:1100px; margin:0 auto; padding:16px; }
+        .brand { display:flex; align-items:center; gap:12px; }
+        .brand h1 { margin:0; font-size:18px; letter-spacing:.3px; }
+        .toolbar { display:flex; flex-wrap:wrap; gap:10px; margin-top:12px; }
+        input[type="search"] { flex:1; min-width:220px; padding:10px 12px; border-radius:10px; border:1px solid #1f2a37; background:#0b1620; color:var(--text); }
+        .chips { display:flex; flex-wrap:wrap; gap:8px; }
+        .chip { padding:6px 10px; border-radius:999px; background:#0b1620; border:1px solid #1f2a37; color:var(--muted); cursor:pointer; font-size:12px; }
+        .chip.active { background: linear-gradient(90deg, #115e59, #0ea5a6); color:white; border-color:transparent; }
+        main { padding:24px 16px 64px; }
+        /* HERO */
+        .hero { margin:16px 0 8px; border:1px solid #1f2937; background: radial-gradient(1200px 600px at 10% -20%, rgba(14,165,166,.25), transparent), linear-gradient(180deg, #0b1620, #0b1215); border-radius:16px; overflow:hidden; }
+        .hero-inner { display:grid; grid-template-columns:1.2fr .8fr; gap:12px; align-items:center; padding:18px; }
+        .hero h2 { margin:0 0 8px; font-size:22px; }
+        .hero p { margin:0 0 12px; color:var(--muted); }
+        .hero .cta { display:flex; gap:10px; }
+        .pill { display:inline-flex; align-items:center; gap:8px; background:#0b1620; border:1px solid #1f2937; color:#9bdad9; padding:6px 10px; border-radius:999px; font-size:12px; }
+        .hero-ill { aspect-ratio:16/9; background:url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1400&auto=format&fit=crop') center/cover no-repeat; border-radius:12px; }
+        /* STATS */
+        .stats { display:grid; grid-template-columns:repeat(12,1fr); gap:12px; margin:16px 0; }
+        .stat { grid-column:span 12; background:#0b1620; border:1px solid #1f2937; border-radius:12px; padding:12px; display:flex; align-items:center; justify-content:space-between; color:var(--muted); }
+        .stat strong { font-size:18px; color:var(--text); }
+        @media(min-width:700px){ .stat { grid-column:span 4; } }
+        .grid { display:grid; grid-template-columns: repeat(12, 1fr); gap:16px; }
+		.post { grid-column: span 12; background:var(--card); border:1px solid #1f2937; border-radius:16px; overflow:hidden; display:flex; flex-direction:column; transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+		.post:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(0,0,0,.35); border-color:#256466; }
+		.post .thumb { aspect-ratio: 16 / 9; background:#0b1620 center/cover no-repeat; position:relative; }
+		.post .thumb::after { content:""; position:absolute; inset:0; background: linear-gradient(180deg, rgba(0,0,0,0) 50%, rgba(7,16,20,.7) 100%); }
+        .post .content { padding:16px; display:flex; flex-direction:column; gap:10px; }
+        .post .content > p { display:-webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        .tags { display:flex; gap:8px; flex-wrap:wrap; }
+		.tag { font-size:11px; padding:4px 8px; border-radius:999px; background: linear-gradient(90deg, #0ea5a6, #22c55e); color:#0b1215; border:none; font-weight:600; }
+        .meta { color:var(--muted); font-size:13px; }
+        .actions { display:flex; gap:10px; margin-top:4px; }
+		.btn { padding:8px 12px; border-radius:10px; border:1px solid #1f2937; background:#0b1620; color:var(--text); cursor:pointer; font-size:13px; transition: box-shadow .18s ease, transform .12s ease, background .18s ease; }
+		.btn:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(0,0,0,.25); }
+		.btn.primary { background: linear-gradient(90deg, #115e59, #0ea5a6); border:none; box-shadow: 0 0 0 0 rgba(14,165,166,.6); }
+		.btn.primary:hover { box-shadow: 0 8px 26px rgba(14,165,166,.35), 0 0 18px rgba(14,165,166,.25) inset; }
+        .spacer { flex:1 1 auto; }
+        .brief { margin:0; padding-left:18px; color:var(--muted); }
+        .brief li { margin:2px 0; list-style: disc; }
+        .footer { color:var(--muted); font-size:13px; text-align:center; padding:32px 16px; border-top:1px solid #1f2937; }
+        @media (min-width:700px){ .post { grid-column: span 6; } }
+        @media (min-width:1024px){ .post { grid-column: span 4; } .post.post-lg { grid-column:span 8; } .post.post-sm { grid-column:span 4; } }
+		/* Callout */
+		.callout { padding:12px; border:1px dashed #30b4b6; background:linear-gradient(180deg, rgba(56,189,248,.06), rgba(14,165,166,.08)); border-radius:12px; color:#b9f6f4; box-shadow: inset 0 0 0 1px rgba(14,165,166,.15); }
+		/* Headings accent underline */
+		.post .content h2, .reader-body h2 { position:relative; }
+		.post .content h2::after, .reader-body h2::after { content:""; position:absolute; left:0; bottom:-6px; width:64px; height:3px; background: linear-gradient(90deg, #0ea5a6, #34d399); border-radius:2px; }
+		/* Reader typography */
+		.reader-body { line-height:1.7; }
+		.reader-body ol, .reader-body ul { padding-left:20px; }
+		.reader-card { box-shadow: 0 18px 50px rgba(0,0,0,.45); }
+		.reader-hero { box-shadow: 0 10px 24px rgba(0,0,0,.35); }
+        /* Reader modal */
+        .reader { position:fixed; inset:0; background:rgba(0,0,0,.6); backdrop-filter: blur(6px); display:flex; align-items:center; justify-content:center; padding:20px; }
+        .reader[hidden] { display:none; }
+        .reader-card { width:min(900px, 100%); max-height:90vh; overflow:auto; background:var(--card); border:1px solid #1f2937; border-radius:16px; }
+        .reader-head { position:sticky; top:0; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:12px 14px; background:#0b1620; border-bottom:1px solid #1f2937; }
+        .reader-body { padding:16px; display:grid; gap:12px; }
+        .reader-title { margin:0; font-size:20px; }
+        .reader-meta { color:var(--muted); font-size:13px; }
+        .reader-close { border:none; background:#0b1620; color:var(--text); border:1px solid #1f2937; border-radius:10px; padding:8px 10px; cursor:pointer; }
+        .reader-hero { width:100%; aspect-ratio:16/9; background:#0b1620 center/cover no-repeat; border-radius:12px; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="wrap">
+            <div class="brand">
+                <img src="./icons/leaf-logo.svg" alt="AATD" width="28" height="28" />
+                <h1>Environmental Campaign Blog</h1>
+            </div>
+            <div class="toolbar">
+                <input id="search" type="search" placeholder="Cari artikel (mis. plastik, udara, hutan, iklim)" aria-label="Cari" />
+                <div class="chips" id="chips">
+                    <button class="chip active" data-tag="all">Semua</button>
+                    <button class="chip" data-tag="sampah">Sampah</button>
+                    <button class="chip" data-tag="udara">Kualitas Udara</button>
+                    <button class="chip" data-tag="hutan">Hutan</button>
+                    <button class="chip" data-tag="iklim">Iklim</button>
+                    <button class="chip" data-tag="air">Air</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="wrap">
+        <!-- HERO -->
+        <section class="hero" aria-label="Sorotan">
+            <div class="hero-inner">
+                <div>
+                    <span class="pill">Kampanye Lingkungan Berbasis Komunitas</span>
+                    <h2>Belajar, Bergerak, dan Bagikan Dampak Nyata</h2>
+                    <p>Jelajahi panduan praktis mengurangi sampah, menjaga udara, konservasi air, hutan, dan iklim. Instal sebagai aplikasi, baca kapan saja.</p>
+                    <div class="cta">
+                        <a class="btn primary" href="#post=plastik">Mulai dari Sampah Plastik</a>
+                        <a class="btn" href="#post=aqi">Cek Kualitas Udara</a>
+                    </div>
+                </div>
+                <div class="hero-ill" role="img" aria-label="Ilustrasi lingkungan hijau"></div>
+            </div>
+        </section>
+
+        <!-- STATS BAR -->
+        <section class="stats" aria-label="Statistik Komunitas">
+            <div class="stat"><span>Komunitas aktif</span><strong>120+</strong></div>
+            <div class="stat"><span>Sampah dialihkan dari TPA</span><strong>18 ton</strong></div>
+            <div class="stat"><span>Pohon tertanam</span><strong>5.200</strong></div>
+        </section>
+        <!-- FEATURED + GRID -->
+        <section aria-label="Daftar artikel" class="grid" id="posts">
+            <!-- Featured besar -->
+            <article class="post post-lg" data-tags="iklim komunitas sorotan" data-id="aksi-iklim">
+                <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1502301197179-65228ab57f78?q=80&w=1400&auto=format&fit=crop');"></div>
+                <div class="content">
+                    <h2>Aksi Iklim Lokal: Mulai dari RT/RW Anda</h2>
+                    <p class="meta">Sorotan · 5 menit baca</p>
+                    <p>Bank sampah, kebun komunal, dan jalur sepeda—contoh program yang bisa direplikasi cepat.</p>
+                    <ul class="brief">
+                        <li>Mapping aset dan relawan lingkungan.</li>
+                        <li>Program awal 90 hari dan evaluasi.</li>
+                    </ul>
+                    <div class="tags"><span class="tag">iklim</span><span class="tag">komunitas</span></div>
+                    <div class="spacer"></div>
+                    <div class="actions">
+                        <a class="btn primary read" href="#post=aksi-iklim" data-id="aksi-iklim">Baca</a>
+                        <button class="btn share" data-title="Aksi Iklim Lokal" data-url="#post=aksi-iklim">Bagikan</button>
+                    </div>
+                </div>
+            </article>
+            <!-- Sampah plastik -->
+            <article class="post" data-tags="sampah plastik circular" data-id="plastik">
+                <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1549989476-69a92fa57c36?q=80&w=1400&auto=format&fit=crop');"></div>
+                <div class="content">
+                    <h2>Kurangi Sampah Plastik: 5 Kebiasaan Sederhana</h2>
+                    <p class="meta">Dipublikasikan: 6 Nov 2025 · 4 menit baca</p>
+                    <p>Mulai dari bawa tumbler, kantong belanja, sampai memilih produk isi ulang. Strategi kecil berdampak besar untuk menekan timbunan plastik.</p>
+                    <ul class="brief">
+                        <li>Tumbler + tas kain jadi standar harian.</li>
+                        <li>Pemilahan 3 fraksi di rumah.</li>
+                    </ul>
+                    <div class="tags">
+                        <span class="tag">sampah</span>
+                        <span class="tag">plastik</span>
+                        <span class="tag">gaya hidup</span>
+                    </div>
+                    <div class="spacer"></div>
+                    <div class="actions">
+                        <a class="btn primary read" href="#post=plastik" data-id="plastik" aria-label="Baca selengkapnya tentang sampah plastik">Baca</a>
+                        <button class="btn share" data-title="Kurangi Sampah Plastik" data-url="#post=plastik">Bagikan</button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Kualitas udara -->
+            <article class="post" data-tags="udara polusi kesehatan" data-id="aqi">
+                <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1504610926078-a1611febcad3?auto=format&fit=crop&w=1400&q=80');"></div>
+                <div class="content">
+                    <h2>Pahami Indeks Kualitas Udara (AQI) di Kota Anda</h2>
+                    <p class="meta">Dipublikasikan: 6 Nov 2025 · 5 menit baca</p>
+                    <p>AQI membantu Anda menentukan kapan waktu aman untuk beraktivitas di luar. Pelajari level dan dampaknya pada kesehatan.</p>
+                    <ul class="brief">
+                        <li>Pantau AQI pagi & sore.</li>
+                        <li>Gunakan masker N95 saat buruk.</li>
+                    </ul>
+                    <div class="tags">
+                        <span class="tag">udara</span>
+                        <span class="tag">kesehatan</span>
+                    </div>
+                    <div class="spacer"></div>
+                    <div class="actions">
+                        <a class="btn primary read" href="#post=aqi" data-id="aqi">Baca</a>
+                        <button class="btn share" data-title="Pahami AQI" data-url="#post=aqi">Bagikan</button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Kebakaran hutan -->
+            <article class="post" data-tags="hutan kebakaran restorasi" data-id="karhutla">
+                <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=1400&auto=format&fit=crop');"></div>
+                <div class="content">
+                    <h2>Cegah Kebakaran Hutan: Edukasi dan Kewaspadaan</h2>
+                    <p class="meta">Dipublikasikan: 6 Nov 2025 · 6 menit baca</p>
+                    <p>Musim kemarau memperbesar risiko karhutla. Kenali pemicu, tanda peringatan, dan saluran pelaporan di wilayah Anda.</p>
+                    <ul class="brief">
+                        <li>Jangan bakar sampah/lahan.</li>
+                        <li>Nomor lapor darurat siap pakai.</li>
+                    </ul>
+                    <div class="tags">
+                        <span class="tag">hutan</span>
+                        <span class="tag">kebakaran</span>
+                    </div>
+                    <div class="spacer"></div>
+                    <div class="actions">
+                        <a class="btn primary read" href="#post=karhutla" data-id="karhutla">Baca</a>
+                        <button class="btn share" data-title="Cegah Karhutla" data-url="#post=karhutla">Bagikan</button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Air dan sanitasi -->
+            <article class="post" data-tags="air sanitasi konservasi" data-id="hemat-air">
+                <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1469317835793-6d02c2392778?q=80&w=1200&auto=format&fit=crop');"></div>
+                <div class="content">
+                    <h2>Hemat Air di Rumah: Panduan Praktis</h2>
+                    <p class="meta">Dipublikasikan: 6 Nov 2025 · 3 menit baca</p>
+                    <p>Dari shower aerator hingga pemanenan air hujan skala rumah tangga. Kurangi tagihan dan lindungi sumber air.</p>
+                    <ul class="brief">
+                        <li>Perbaiki kebocoran segera.</li>
+                        <li>Manfaatkan air bekas untuk siram.</li>
+                    </ul>
+                    <div class="tags">
+                        <span class="tag">air</span>
+                        <span class="tag">konservasi</span>
+                    </div>
+                    <div class="spacer"></div>
+                    <div class="actions">
+                        <a class="btn primary read" href="#post=hemat-air" data-id="hemat-air">Baca</a>
+                        <button class="btn share" data-title="Hemat Air" data-url="#post=hemat-air">Bagikan</button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Iklim lokal -->
+            <article class="post" data-tags="iklim adaptasi komunitas" data-id="aksi-iklim">
+                <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1502301197179-65228ab57f78?q=80&w=1200&auto=format&fit=crop');"></div>
+                <div class="content">
+                    <h2>Aksi Iklim Lokal: Mulai dari RT/RW Anda</h2>
+                    <p class="meta">Dipublikasikan: 6 Nov 2025 · 5 menit baca</p>
+                    <p>Bank sampah, kebun komunal, dan jalur sepeda. Contoh program adaptasi-mitigasi yang bisa direplikasi di lingkungan Anda.</p>
+                    <ul class="brief">
+                        <li>Mulai dari program kecil yang konsisten.</li>
+                        <li>Evaluasi bulanan + publikasi progres.</li>
+                    </ul>
+                    <div class="tags">
+                        <span class="tag">iklim</span>
+                        <span class="tag">komunitas</span>
+                    </div>
+                    <div class="spacer"></div>
+                    <div class="actions">
+                        <a class="btn primary read" href="#post=aksi-iklim" data-id="aksi-iklim">Baca</a>
+                        <button class="btn share" data-title="Aksi Iklim Lokal" data-url="#post=aksi-iklim">Bagikan</button>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <!-- Konten lengkap per artikel (template) -->
+        <template id="tmpl-plastik">
+            <div class="reader-hero" style="background-image:url('https://images.unsplash.com/photo-1549989476-69a92fa57c36?q=80&w=1600&auto=format&fit=crop');"></div>
+            <h2 class="reader-title">Kurangi Sampah Plastik: 5 Kebiasaan Sederhana</h2>
+            <p class="reader-meta">Dipublikasikan: 6 Nov 2025 · 4 menit baca · Tag: sampah, plastik</p>
+            <p>Plastik sekali pakai menyumbang porsi besar sampah kota. Lima kebiasaan berikut terbukti menurunkan jejak plastik:</p>
+            <ol>
+                <li><strong>Minum tanpa botol sekali pakai</strong>: gunakan tumbler, isi ulang di kantor/kampus.</li>
+                <li><strong>Tolak kantong plastik</strong>: bawa 2 tas kain lipat yang kuat.</li>
+                <li><strong>Refill</strong>: sabun/cairan pembersih isi ulang; kurangi kemasan.</li>
+                <li><strong>Peralatan makan pribadi</strong>: sendok-garpu lipat, sedotan stainless.</li>
+                <li><strong>Pemilahan rumah</strong>: set 3 tempat; kirim ke bank sampah/pengepul.</li>
+            </ol>
+            <p>Mulai dari 1–2 kebiasaan, pasang pengingat di pintu/ponsel, evaluasi mingguan.</p>
+            <div class="callout">Tantang diri Anda: “30 hari tanpa plastik sekali pakai”. Catat progres tiap hari.</div>
+        </template>
+        <template id="tmpl-aqi">
+            <div class="reader-hero" style="background-image:url('https://images.unsplash.com/photo-1504610926078-a1611febcad3?auto=format&fit=crop&w=1600&q=80');"></div>
+            <h2 class="reader-title">Pahami Indeks Kualitas Udara (AQI) di Kota Anda</h2>
+            <p class="reader-meta">Dipublikasikan: 6 Nov 2025 · 5 menit baca · Tag: udara, kesehatan</p>
+            <p>AQI (Air Quality Index) merangkum konsentrasi polutan seperti PM2.5/PM10, O3, NO2. Panduan cepat:</p>
+            <ul>
+                <li>0–50: Baik (aman untuk semua).</li>
+                <li>51–100: Sedang (sensitif waspada).</li>
+                <li>101–150: Tidak sehat bagi kelompok sensitif (masker N95 direkomendasikan).</li>
+                <li>151–200: Tidak sehat (kurangi aktivitas luar ruang).</li>
+                <li>200+: Sangat tidak sehat–Berbahaya (hindari luar ruang, air purifier di dalam).</li>
+            </ul>
+            <p><strong>Tips praktis</strong>: pantau AQI pagi-sore (pola harian berubah), pilih rute hijau, dan atur olahraga di dalam ruang saat AQI buruk.</p>
+            <div class="callout">"Udara bersih adalah hak semua warga. Data AQI membantu kita mengambil keputusan harian yang lebih aman."</div>
+            <p>Sumber data: OpenAQ, BMKG, dan dinas lingkungan setempat.</p>
+        </template>
+        <template id="tmpl-karhutla">
+            <div class="reader-hero" style="background-image:url('https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=1600&auto=format&fit=crop');"></div>
+            <h2 class="reader-title">Cegah Kebakaran Hutan: Edukasi dan Kewaspadaan</h2>
+            <p class="reader-meta">Dipublikasikan: 6 Nov 2025 · 6 menit baca · Tag: hutan, kebakaran</p>
+            <p>Karhutla sering dipicu pembukaan lahan dengan api dan kondisi kering. Langkah pencegahan:</p>
+            <ul>
+                <li>Jangan bakar sampah/lahan; manfaatkan kompos dan bank sampah.</li>
+                <li>Lapor asap/titik api ke call center daerah atau aplikasi pelaporan.</li>
+                <li>Edukasi warga tentang bahaya dan sanksi hukum.</li>
+                <li>Dukungan sekat kanal dan sumur bor di lahan gambut.</li>
+            </ul>
+            <p><strong>Siaga musim kemarau</strong>: buat grup WhatsApp RT khusus waspada asap dan titik air.</p>
+            <div class="callout">Nomor darurat daerah Anda biasanya tersedia di website pemda—simpan sebagai kontak cepat.</div>
+        </template>
+        <template id="tmpl-hemat-air">
+            <div class="reader-hero" style="background-image:url('https://images.unsplash.com/photo-1469317835793-6d02c2392778?q=80&w=1600&auto=format&fit=crop');"></div>
+            <h2 class="reader-title">Hemat Air di Rumah: Panduan Praktis</h2>
+            <p class="reader-meta">Dipublikasikan: 6 Nov 2025 · 3 menit baca · Tag: air, konservasi</p>
+            <p>Air bersih makin berharga. Cara mudah menghemat:</p>
+            <ul>
+                <li>Pasang aerator/shower head efisien.</li>
+                <li>Perbaiki kebocoran segera (cek meter).</li>
+                <li>Re-use air AC/cucian untuk siram tanaman.</li>
+                <li>Panen air hujan skala rumah.</li>
+            </ul>
+            <p>Targetkan penghematan 20% dalam 3 bulan dengan monitoring tagihan.</p>
+            <div class="callout">"Air yang kita hemat hari ini, adalah cadangan untuk musim kering besok."</div>
+        </template>
+        <template id="tmpl-aksi-iklim">
+            <div class="reader-hero" style="background-image:url('https://images.unsplash.com/photo-1502301197179-65228ab57f78?q=80&w=1600&auto=format&fit=crop');"></div>
+            <h2 class="reader-title">Aksi Iklim Lokal: Mulai dari RT/RW Anda</h2>
+            <p class="reader-meta">Dipublikasikan: 6 Nov 2025 · 5 menit baca · Tag: iklim, komunitas</p>
+            <p>Contoh program yang mudah direplikasi:</p>
+            <ul>
+                <li>Bank sampah dan insentif pemilahan.</li>
+                <li>Kebun komunal, kompos bersama.</li>
+                <li>Car free day, jalur sepeda, parkir sepeda aman.</li>
+            </ul>
+            <p><strong>Langkah awal</strong>: petakan relawan, aset, dan jadwal rutin kerja bakti.</p>
+        </template>
+
+        <!-- KARTU ARTIKEL TAMBAHAN -->
+        <section aria-label="Artikel tambahan" class="grid" id="posts-more">
+            <article class="post" data-tags="organik kompos rumah" data-id="kompos-rumah">
+                <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1586773860418-d37222d8fce3?q=80&w=1200&auto=format&fit=crop');"></div>
+                <div class="content">
+                    <h2>Kompos Mudah di Rumah: Dari Sisa Dapur ke Pupuk</h2>
+                    <p class="meta">Dipublikasikan: 6 Nov 2025 · 6 menit baca</p>
+                    <p>Ubah sisa dapur jadi kompos berkualitas dengan metode sederhana aerasi pasif. Cocok untuk pemula.</p>
+                    <ul class="brief">
+                        <li>Perbandingan hijau:cokelat seimbang.</li>
+                        <li>Aduk mingguan, panen 6–8 minggu.</li>
+                    </ul>
+                    <div class="tags">
+                        <span class="tag">organik</span>
+                        <span class="tag">kompos</span>
+                    </div>
+                    <div class="spacer"></div>
+                    <div class="actions">
+                        <a class="btn primary read" href="#post=kompos-rumah" data-id="kompos-rumah">Baca</a>
+                        <button class="btn share" data-title="Kompos Mudah di Rumah" data-url="#post=kompos-rumah">Bagikan</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="post" data-tags="sampah bank-sampah ecobrick" data-id="bank-sampah">
+                <div class="thumb" style="background-image:url('https://source.unsplash.com/1200x800/?recycling,plastic,community');"></div>
+                <div class="content">
+                    <h2>Bank Sampah & Ecobrick: Solusi Komunitas</h2>
+                    <p class="meta">Dipublikasikan: 6 Nov 2025 · 5 menit baca</p>
+                    <p>Bangun sistem insentif pemilahan dan kurangi residu plastik dengan ecobrick yang aman.</p>
+                    <ul class="brief">
+                        <li>SOP setoran & transparansi timbangan.</li>
+                        <li>Standar keamanan ecobrick.</li>
+                    </ul>
+                    <div class="tags">
+                        <span class="tag">sampah</span>
+                        <span class="tag">komunitas</span>
+                    </div>
+                    <div class="spacer"></div>
+                    <div class="actions">
+                        <a class="btn primary read" href="#post=bank-sampah" data-id="bank-sampah">Baca</a>
+                        <button class="btn share" data-title="Bank Sampah & Ecobrick" data-url="#post=bank-sampah">Bagikan</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="post" data-tags="transportasi sepeda emisi" data-id="transport-rendah-emisi">
+                <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1460353581641-37baddab0fa2?auto=format&fit=crop&w=1200&q=80');"></div>
+                <div class="content">
+                    <h2>Transportasi Rendah Emisi: Mulai dari Rute Harian</h2>
+                    <p class="meta">Dipublikasikan: 6 Nov 2025 · 4 menit baca</p>
+                    <p>Pilih kombinasi jalan kaki, sepeda, dan angkutan umum untuk menekan jejak karbon tanpa ribet.</p>
+                    <ul class="brief">
+                        <li>Rute aman sepeda & parkir.</li>
+                        <li>Kartu transit hemat biaya.</li>
+                    </ul>
+                    <div class="tags">
+                        <span class="tag">transportasi</span>
+                        <span class="tag">emisi</span>
+                    </div>
+                    <div class="spacer"></div>
+                    <div class="actions">
+                        <a class="btn primary read" href="#post=transport-rendah-emisi" data-id="transport-rendah-emisi">Baca</a>
+                        <button class="btn share" data-title="Transportasi Rendah Emisi" data-url="#post=transport-rendah-emisi">Bagikan</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="post" data-tags="energi surya rumah" data-id="surya-rumah">
+                <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1509395176047-4a66953fd231?q=80&w=1200&auto=format&fit=crop');"></div>
+                <div class="content">
+                    <h2>Panel Surya di Rumah: Mulai Kecil, Dampak Besar</h2>
+                    <p class="meta">Dipublikasikan: 6 Nov 2025 · 7 menit baca</p>
+                    <p>Panduan ringkas: ukuran sistem, biaya, skema net-metering, dan perawatan dasar.</p>
+                    <ul class="brief">
+                        <li>Audit energi → ukuran sistem.</li>
+                        <li>Simulasi ROI 5–8 tahun.</li>
+                    </ul>
+                    <div class="tags">
+                        <span class="tag">energi</span>
+                        <span class="tag">surya</span>
+                    </div>
+                    <div class="spacer"></div>
+                    <div class="actions">
+                        <a class="btn primary read" href="#post=surya-rumah" data-id="surya-rumah">Baca</a>
+                        <button class="btn share" data-title="Panel Surya di Rumah" data-url="#post=surya-rumah">Bagikan</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="post" data-tags="pesisir mangrove restorasi" data-id="mangrove">
+                <div class="thumb" style="background-image:url('https://source.unsplash.com/1200x800/?mangrove,restoration,coast');"></div>
+                <div class="content">
+                    <h2>Restorasi Mangrove: Perisai Pesisir dari Iklim Ekstrem</h2>
+                    <p class="meta">Dipublikasikan: 6 Nov 2025 · 6 menit baca</p>
+                    <p>Mangrove meredam abrasi, serap karbon biru, dan jadi habitat biodiversitas penting.</p>
+                    <ul class="brief">
+                        <li>Pilih spesies lokal.</li>
+                        <li>Pantau kelangsungan hidup bibit.</li>
+                    </ul>
+                    <div class="tags">
+                        <span class="tag">pesisir</span>
+                        <span class="tag">mangrove</span>
+                    </div>
+                    <div class="spacer"></div>
+                    <div class="actions">
+                        <a class="btn primary read" href="#post=mangrove" data-id="mangrove">Baca</a>
+                        <button class="btn share" data-title="Restorasi Mangrove" data-url="#post=mangrove">Bagikan</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="post" data-tags="event zero-waste panduan" data-id="zero-waste-event">
+                <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=1200&auto=format&fit=crop');"></div>
+                <div class="content">
+                    <h2>Checklist Zero Waste untuk Acara Komunitas</h2>
+                    <p class="meta">Dipublikasikan: 6 Nov 2025 · 5 menit baca</p>
+                    <p>Kurangi sampah acara hingga 80% dengan sistem sewa peralatan dan station cuci.</p>
+                    <ul class="brief">
+                        <li>Pos pemilahan 3 fraksi.</li>
+                        <li>Larangan barang sekali pakai.</li>
+                    </ul>
+                    <div class="tags">
+                        <span class="tag">event</span>
+                        <span class="tag">zero waste</span>
+                    </div>
+                    <div class="spacer"></div>
+                    <div class="actions">
+                        <a class="btn primary read" href="#post=zero-waste-event" data-id="zero-waste-event">Baca</a>
+                        <button class="btn share" data-title="Checklist Zero Waste" data-url="#post=zero-waste-event">Bagikan</button>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <!-- TEMPLATE ARTIKEL TAMBAHAN -->
+        <template id="tmpl-kompos-rumah">
+            <div class="reader-hero" style="background-image:url('https://images.unsplash.com/photo-1586773860418-d37222d8fce3?q=80&w=1600&auto=format&fit=crop');"></div>
+            <h2 class="reader-title">Kompos Mudah di Rumah: Dari Sisa Dapur ke Pupuk</h2>
+            <p class="reader-meta">6 Nov 2025 · 6 menit baca · Tag: organik, kompos</p>
+            <p>Metode aerasi pasif memungkinkan kompos tanpa bau menyengat dengan modal ember bertutup dan lubang ventilasi.</p>
+            <ol>
+                <li>Siapkan ember + lubang kecil di sisi untuk sirkulasi.</li>
+                <li>Campur bahan hijau (sisa sayur) dan cokelat (daun kering/karton).</li>
+                <li>Jaga kelembapan seperti spons; aduk ringan tiap minggu.</li>
+                <li>Panen kompos matang (warna gelap, bau tanah) 6–8 minggu.</li>
+            </ol>
+            <p>Gunakan di pot/kebun untuk memperbaiki struktur tanah dan retensi air.</p>
+        </template>
+        <template id="tmpl-bank-sampah">
+            <div class="reader-hero" style="background-image:url('https://source.unsplash.com/1600x900/?recycling,plastic,community');"></div>
+            <h2 class="reader-title">Bank Sampah & Ecobrick: Solusi Komunitas</h2>
+            <p class="reader-meta">6 Nov 2025 · 5 menit baca · Tag: sampah, komunitas</p>
+            <p>Bank sampah memberi insentif ekonomi pada pemilahan. Ecobrick hanya untuk residu plastik bersih dan padat (standar keamanan konstruksi penting).</p>
+            <ul>
+                <li>Buat SOP setoran dan jadwal penjemputan mitra daur ulang.</li>
+                <li>Transparansi timbangan dan buku tabungan sampah.</li>
+                <li>Pelatihan ecobrick: botol kering, dipadatkan hingga tidak kempis.</li>
+            </ul>
+        </template>
+        <template id="tmpl-transport-rendah-emisi">
+            <div class="reader-hero" style="background-image:url('https://images.unsplash.com/photo-1460353581641-37baddab0fa2?auto=format&fit=crop&w=1600&q=80');"></div>
+            <h2 class="reader-title">Transportasi Rendah Emisi: Mulai dari Rute Harian</h2>
+            <p class="reader-meta">6 Nov 2025 · 4 menit baca · Tag: transportasi, emisi</p>
+            <p>Optimalkan kombinasi moda: jalan kaki ≤1 km, sepeda 1–5 km, angkutan umum untuk jarak lebih jauh.</p>
+            <ul>
+                <li>Rencanakan rute aman sepeda dan parkir.</li>
+                <li>Gunakan kartu langganan transit untuk efisiensi biaya.</li>
+                <li>Teleworking 1–2 hari/minggu menekan jejak signifikan.</li>
+            </ul>
+        </template>
+        <template id="tmpl-surya-rumah">
+            <div class="reader-hero" style="background-image:url('https://images.unsplash.com/photo-1509395176047-4a66953fd231?q=80&w=1600&auto=format&fit=crop');"></div>
+            <h2 class="reader-title">Panel Surya di Rumah: Mulai Kecil, Dampak Besar</h2>
+            <p class="reader-meta">6 Nov 2025 · 7 menit baca · Tag: energi, surya</p>
+            <p>Mulai dari 1–2 panel (microinverter) untuk beban standby. Cek atap, orientasi, dan bayangan.</p>
+            <ol>
+                <li>Audit energi (kWh bulanan) untuk menentukan ukuran.</li>
+                <li>Simulasi produksi dan ROI 5–8 tahun (tergantung tarif).</li>
+                <li>Perizinan/net-metering sesuai regulasi setempat.</li>
+            </ol>
+            <div class="callout">Mulai kecil: 1 panel + microinverter sering cukup untuk beban siang hari (router, lampu, laptop).</div>
+        </template>
+        <template id="tmpl-mangrove">
+            <div class="reader-hero" style="background-image:url('https://source.unsplash.com/1600x900/?mangrove,restoration,coast');"></div>
+            <h2 class="reader-title">Restorasi Mangrove: Perisai Pesisir dari Iklim Ekstrem</h2>
+            <p class="reader-meta">6 Nov 2025 · 6 menit baca · Tag: pesisir, mangrove</p>
+            <p>Pilih spesies lokal, libatkan masyarakat pesisir, dan pantau tingkat kelangsungan hidup bibit per semester.</p>
+            <ul>
+                <li>Pemetaan lokasi abrasi dan salinitas.</li>
+                <li>Persemaian bibit dan penanaman saat pasang surut tenang.</li>
+                <li>Larangan tambak baru di zona rawan abrasi.</li>
+            </ul>
+            <div class="callout">Karbon biru mangrove per hektar bisa lebih tinggi dari hutan darat—prioritaskan perlindungan.</div>
+        </template>
+        <template id="tmpl-zero-waste-event">
+            <div class="reader-hero" style="background-image:url('https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=1600&auto=format&fit=crop');"></div>
+            <h2 class="reader-title">Checklist Zero Waste untuk Acara Komunitas</h2>
+            <p class="reader-meta">6 Nov 2025 · 5 menit baca · Tag: event, zero waste</p>
+            <p>Kurangi sampah dengan vendor sewa alat makan, station cuci, dan signage yang jelas.</p>
+            <ul>
+                <li>Pemetaan titik makan-minum dan alur piring-kotor → cuci → simpan.</li>
+                <li>Pos pemilahan 3 fraksi dengan relawan edukasi.</li>
+                <li>Larangan barang sekali pakai pada vendor.</li>
+            </ul>
+            <div class="callout">Kalkulator dampak: 200 peserta × 2 alat makan × 2 hari = 800 item sekali pakai dihindari.</div>
+        </template>
+
+        <section aria-label="Form kontribusi" style="margin-top:32px;">
+            <div class="post" style="grid-column: span 12;">
+                <div class="content">
+                    <h2>Kirim Tulisan/Program Lingkungan Anda</h2>
+                    <p class="meta">Kurasi cepat · Berbasis komunitas · Mohon isi selengkap mungkin</p>
+                    <form id="contribute" action="https://formspree.io/f/mgegkpqk" method="POST">
+                        <input type="hidden" name="_subject" value="Kontribusi Blog Lingkungan AATD" />
+                        <div style="display:grid; gap:10px; grid-template-columns:1fr;">
+                            <label>Nama
+                                <input name="nama" required placeholder="Nama lengkap" style="padding:10px 12px; border-radius:10px; border:1px solid #1f2a37; background:#0b1620; color:var(--text); width:100%;" />
+                            </label>
+                            <label>Email
+                                <input name="email" type="email" required placeholder="nama@contoh.com" style="padding:10px 12px; border-radius:10px; border:1px solid #1f2a37; background:#0b1620; color:var(--text); width:100%;" />
+                            </label>
+                            <label>Judul tulisan/program
+                                <input name="judul" required placeholder="Contoh: Bank Sampah RW 05: Dari Nol ke 1 Ton/Bulan" style="padding:10px 12px; border-radius:10px; border:1px solid #1f2a37; background:#0b1620; color:var(--text); width:100%;" />
+                            </label>
+                            <label>Kategori
+                                <select name="kategori" required style="padding:10px 12px; border-radius:10px; border:1px solid #1f2a37; background:#0b1620; color:var(--text); width:100%;">
+                                    <option value="Sampah">Sampah</option>
+                                    <option value="Udara">Kualitas Udara</option>
+                                    <option value="Air">Air & Sanitasi</option>
+                                    <option value="Hutan">Hutan</option>
+                                    <option value="Iklim">Iklim</option>
+                                    <option value="Energi">Energi</option>
+                                    <option value="Pesisir">Pesisir</option>
+                                    <option value="Event">Event Zero Waste</option>
+                                </select>
+                            </label>
+                            <label>Lokasi/Kota
+                                <input name="lokasi" placeholder="Kota/Kabupaten, Provinsi" style="padding:10px 12px; border-radius:10px; border:1px solid #1f2a37; background:#0b1620; color:var(--text); width:100%;" />
+                            </label>
+                            <label>Ringkasan (maks 500 karakter)
+                                <textarea name="ringkas" required placeholder="Apa masalahnya? Apa solusinya? Dampak yang diharapkan?" maxlength="500" rows="4" style="padding:10px 12px; border-radius:10px; border:1px solid #1f2a37; background:#0b1620; color:var(--text); width:100%;"></textarea>
+                            </label>
+                            <label>Detail (opsional)
+                                <textarea name="detail" placeholder="Langkah, timeline, kebutuhan dukungan, hasil/pembelajaran, tautan dokumentasi" rows="5" style="padding:10px 12px; border-radius:10px; border:1px solid #1f2a37; background:#0b1620; color:var(--text); width:100%;"></textarea>
+                            </label>
+                            <label>Tautan foto/dokumen (opsional)
+                                <input name="tautan" placeholder="https://..." style="padding:10px 12px; border-radius:10px; border:1px solid #1f2a37; background:#0b1620; color:var(--text); width:100%;" />
+                            </label>
+                            <label style="display:flex; align-items:center; gap:8px;">
+                                <input type="checkbox" name="persetujuan" required />
+                                <span>Saya menyetujui tulisan ini dipublikasikan di AATD dan telah mematuhi etika (tanpa SARA/hoaks, foto milik sendiri/berlisensi).</span>
+                            </label>
+                            <div class="callout">Data Anda hanya digunakan untuk keperluan kurasi dan publikasi konten. Kami tidak membagikan email Anda ke pihak ketiga.</div>
+                            <button class="btn primary" type="submit">Kirim</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">© 2025 AATD · Open Source · PWA-ready</footer>
+
+    <script>
+        // Simple tag filter & search
+        const chips = document.getElementById('chips');
+        const posts = Array.from(document.querySelectorAll('.post'));
+        const search = document.getElementById('search');
+        let activeTag = 'all';
+        function applyFilter(){
+            const q = (search.value || '').toLowerCase();
+            posts.forEach(p => {
+                const tags = (p.dataset.tags || '').toLowerCase();
+                const text = p.textContent.toLowerCase();
+                const tagOk = activeTag==='all' || tags.includes(activeTag);
+                const qOk = !q || text.includes(q);
+                p.style.display = (tagOk && qOk) ? '' : 'none';
+            });
+        }
+        chips.addEventListener('click', (e)=>{
+            const btn = e.target.closest('.chip'); if(!btn) return;
+            chips.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+            btn.classList.add('active');
+            activeTag = btn.dataset.tag;
+            applyFilter();
+        });
+        search.addEventListener('input', applyFilter);
+        applyFilter();
+
+        // Web Share API fallback
+        document.querySelectorAll('.btn.share').forEach(btn => {
+            btn.addEventListener('click', async ()=>{
+                const title = btn.dataset.title || document.title;
+                const url = location.origin + location.pathname + (btn.dataset.url || '');
+                try {
+                    if (navigator.share) { await navigator.share({ title, url }); }
+                    else { window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(title)}&url=${encodeURIComponent(url)}`,'_blank'); }
+                } catch (_) {}
+            });
+        });
+
+        // PWA registration
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./service-worker.js');
+            });
+        }
+
+        // Reader modal logic
+        const reader = document.createElement('div');
+        reader.className = 'reader';
+        reader.id = 'reader';
+        reader.setAttribute('hidden', '');
+        reader.innerHTML = `
+            <div class="reader-card" role="dialog" aria-modal="true" aria-label="Baca Artikel">
+                <div class="reader-head">
+                    <strong>Baca</strong>
+                    <button class="reader-close" type="button">Tutup</button>
+                </div>
+                <div class="reader-body" id="reader-body"></div>
+            </div>
+        `;
+        document.body.appendChild(reader);
+        const readerBody = reader.querySelector('#reader-body');
+        const closeBtn = reader.querySelector('.reader-close');
+
+        function estimateReadingTime(text) {
+            const words = (text.match(/\w+/g) || []).length;
+            const minutes = Math.max(1, Math.round(words / 180));
+            return `${minutes} menit baca`;
+        }
+
+        function injectReadingTime(container) {
+            const meta = container.querySelector('.reader-meta');
+            if (!meta) return;
+            const text = container.textContent || '';
+            const est = estimateReadingTime(text);
+            // Replace pattern '· X menit baca' if exists
+            meta.textContent = meta.textContent.replace(/·\s*\d+\s*menit\s*baca/i, `· ${est}`);
+        }
+
+        function openPost(id) {
+            const tpl = document.getElementById(`tmpl-${id}`);
+            if (!tpl) return;
+            readerBody.innerHTML = '';
+            const fragment = tpl.content.cloneNode(true);
+            readerBody.appendChild(fragment);
+            injectReadingTime(readerBody);
+            reader.removeAttribute('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeReader() {
+            reader.setAttribute('hidden', '');
+            readerBody.innerHTML = '';
+            document.body.style.overflow = '';
+        }
+        reader.addEventListener('click', (e) => {
+            if (e.target === reader) closeReader();
+        });
+        closeBtn.addEventListener('click', closeReader);
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeReader(); });
+
+        document.querySelectorAll('a.read').forEach(a => {
+            a.addEventListener('click', (e) => {
+                e.preventDefault();
+                const id = a.dataset.id;
+                if (!id) return;
+                history.pushState(null, '', `#post=${id}`);
+                openPost(id);
+            });
+        });
+
+        function handleHash() {
+            const m = location.hash.match(/#post=([a-z0-9-]+)/i);
+            if (m) {
+                openPost(m[1]);
+            } else {
+                closeReader();
+            }
+        }
+        window.addEventListener('hashchange', handleHash);
+        // Open if hash present on load
+        handleHash();
+
+        // Related posts (simple heuristic): open another post quickly
+        // You can expand this later by injecting links based on shared tags
+    </script>
+</body>
+</html>
+
+
